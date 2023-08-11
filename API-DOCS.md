@@ -147,6 +147,16 @@ HTTP/1.1 200 OK
 }
 ```
 
+**Response**
+```http
+HTTP/1.1 500 INTERNAL_SERVER_ERROR
+{
+    "status": 500,
+    "message": "서버 내부 오류입니다."
+}
+```
+
+
 
 ---
 
