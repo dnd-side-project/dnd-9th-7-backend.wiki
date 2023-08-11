@@ -9,6 +9,7 @@ Music Log API Docs
 - [Auth](#auth)
   - AuthenticationCode (인증 코드 발급)
   - KakaoSocialLogin (카카오 소셜 로그인)
+  - RegenerateAccessToken (액세스 토큰 재발급)
 - [Log](#log)
 - [Music](#music)
   - SearchMusic (음악 검색)
@@ -156,7 +157,77 @@ HTTP/1.1 500 INTERNAL_SERVER_ERROR - (로그인실패)
 }
 ```
 
+3. RegenerateAccessToken (액세스 토큰 재발급)
+- 기본 정보
 
+|method|URL|
+|---|------|
+|POST|http://43.202.49.126:8080/api/auth/token|
+
+- 요청
+
+**Header**
+|name|description|required|
+|----|--------|---|
+
+**Body**
+|name|type|description|required|
+|----|----|--------|---|
+|refreshToken|String|리프래쉬 토큰|O|
+
+- 응답
+
+**Body**
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|Object|응답 데이터|O|
+|accessToken|String|액세스 토큰|O|
+
+
+- Sample
+
+**Request**
+
+```shell
+curl -v -X POST "http://43.202.49.126:8080/api/auth/token"\n
+```
+```http
+{
+    "refreshToken": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwidG9rZW5UeXBlIjoicmVmcmVzaCIsImV4cCI6MTY5MjM3MDkzMn0.2314QJkK2Gk6NsZ7HckOIxAJj4mgA7vB7x36UaVSKp9ZQjLcr_ZPzhOlc3YwjzbKvRARkvGiyYtUGGhL3LiFdw"
+}
+```
+
+**Response**
+```http
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "액세스 토큰 재발급 완료",
+    "data": {
+        "accessToken": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwidG9rZW5UeXBlIjoiYWNjZXNzIiwiZXhwIjoxNjkxNzY4NDYwfQ.FRckIREw-55Tz0JroTfFBtvmsm4G-q1Jo81yiWiXIwzYf7uRJl0G1D5jfUExwbNkT7w5PHATufEqEOtLjF_s0g"
+    }
+}
+```
+
+**Response**
+```http
+HTTP/1.1 401 UNAUTHORIZED
+{
+    "status": 401,
+    "message": "유효하지 않은 리프레시 토큰입니다."
+}
+```
+
+**Response**
+```http
+HTTP/1.1 401 UNAUTHORIZED
+{
+    "status": 401,
+    "message": "이미 만료된 리프레시 토큰입니다."
+}
+```
 
 ---
 
