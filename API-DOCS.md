@@ -149,7 +149,7 @@ HTTP/1.1 200 OK
 
 **Response**
 ```http
-HTTP/1.1 500 INTERNAL_SERVER_ERROR
+HTTP/1.1 500 INTERNAL_SERVER_ERROR - (로그인실패)
 {
     "status": 500,
     "message": "서버 내부 오류입니다."
