@@ -116,7 +116,7 @@ curl -v -X GET "https://kauth.kakao.com/oauth/authorize?client_id=c1d39c53d7e699
 |accessToken|String|액세스 토큰|O|
 |refreshToken|String|리프래쉬 토큰|O|
 |grantType|String|권한 부여 방식|O|
-|expiresIn|Long|액세스 토큰 만료시간|O|
+|expiresIn|Long|액세스 토큰 만료시간(초)|O|
 
 
 - Sample
