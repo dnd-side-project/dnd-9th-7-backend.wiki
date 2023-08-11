@@ -7,6 +7,8 @@ Music Log API Docs
 
 - [template](#template)
 - [Auth](#auth)
+  - AuthenticationCode (인증 코드 발급)
+  - KakaoSocialLogin (카카오 소셜 로그인)
 - [Log](#log)
 - [Music](#music)
   - SearchMusic (음악 검색)
@@ -50,7 +52,7 @@ curl -v -X GET "https://url/example"\n
 ```
 
 **Response**
-```text
+```http
 HTTP/1.1 200 OK
 {
     "id": 1,
@@ -61,6 +63,89 @@ HTTP/1.1 200 OK
 ---
 
 ### Auth
+
+1. AuthenticationCode (인증 코드 발급)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|GET|https://kauth.kakao.com/oauth/authorize?client_id=c1d39c53d7e699b953e18388cd19e338&redirect_uri=http://43.202.49.126:8080/kakao/callback&response_type=code|
+
+- Sample
+
+**Request**
+
+```shell
+curl -v -X GET "https://kauth.kakao.com/oauth/authorize?client_id=c1d39c53d7e699b953e18388cd19e338&redirect_uri=http://43.202.49.126:8080/kakao/callback&response_type=code"\n
+```
+
+> 카카오 로그인, 동의 항목 체크 후 url에 인증 코드가 나타납니다. 주어진 URL에서 code 뒤에 있는 값이 인증 코드입니다. 
+
+> http://43.202.49.126:8080/kakao/callback?code=NZVXjRtHluv-qu9UMQ_bk3cNzoAXCnz3PZF_BJ2UCe8fB6khakma_NgGvhvLNrKw8V6uGgorDR4AAAGJ5UQUwg
+
+
+
+2. KakaoSocialLogin (카카오 소셜 로그인)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|POST|http://43.202.49.126:8080/api/auth/kakao|
+
+- 요청
+
+**Header**
+|name|description|required|
+|----|--------|---|
+
+**Body**
+|name|type|description|required|
+|----|----|--------|---|
+|authorizationCode|String|카카오 인증 코드|O|
+
+- 응답
+
+**Body**
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|Object|응답 데이터|O|
+|accessToken|String|액세스 토큰|O|
+|refreshToken|String|리프래쉬 토큰|O|
+|grantType|String|권한 부여 방식|O|
+|expiresIn|Long|액세스 토큰 만료시간|O|
+
+
+- Sample
+
+**Request**
+
+```shell
+curl -v -X POST "http://43.202.49.126:8080/api/auth/kakao"\n
+```
+```http
+{
+    "authorizationCode": "eIPizBzsA-ynONPqv5fmXJLPe5fN-e-ulIH0GaLRZA3tONL6nn03Fr7U0_wMqud4fTv9cwo9c5sAAAGJ5R4CEw"
+}
+```
+
+**Response**
+```http
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "로그인 완료",
+    "data": {
+        "accessToken": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwidG9rZW5UeXBlIjoiYWNjZXNzIiwiZXhwIjoxNjkxNzY3OTMyfQ.-q-nkyq--gcdne0YYcBO00DYQgJMcxdTM2Q704wbk1yTWU-l3KH0rorl0sQNbNCpipD94XNG01XNGL7ukUTQTw",
+        "refreshToken": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwidG9rZW5UeXBlIjoicmVmcmVzaCIsImV4cCI6MTY5MjM3MDkzMn0.2314QJkK2Gk6NsZ7HckOIxAJj4mgA7vB7x36UaVSKp9ZQjLcr_ZPzhOlc3YwjzbKvRARkvGiyYtUGGhL3LiFdw",
+        "grantType": "Bearer",
+        "expiresIn": 1800
+    }
+}
+```
 
 
 ---
