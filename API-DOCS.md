@@ -327,7 +327,7 @@ curl -v -X GET "https://host/api/v1/music?query&supershy&offset=1"\n
 ```http
 HTTP/1.1 200 OK
 {
-    "tracks": [
+    "tracks": {
         "offset": 1,
         "total": 10,
         "items": [
@@ -360,7 +360,7 @@ HTTP/1.1 200 OK
                 //...
             }
         ]
-    ]
+    }
 }
 ```
 
