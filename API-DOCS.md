@@ -241,6 +241,129 @@ HTTP/1.1 401 UNAUTHORIZED
 
 1. SearchMusic (음악 검색)
 
+- 기본 정보
+
+|method|URL|
+|---|------|
+|GET|/api/v1/music **수정 예정**|
+
+- 요청
+
+**Header**
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+**Params**
+|name|description|required|
+|----|--------|---|
+|query|검색어|X|
+|offset|페이지(default = 0)|X|
+
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|tracks|track[]|검색된 음악 정보|O|
+
+**track**
+
+|name|type|description|required|
+|----|----|--------|---|
+|offset|Integer|현재 페이지|O|
+|total|Integer|반환된 항목 개수|O|
+|items|item[]|트랙 정보|O|
+
+**item**
+
+|name|type|description|required|
+|----|----|--------|---|
+|id|String|spotify 고유 ID 값|O|
+|name|String|트랙 이름|O|
+|album|album|앨범 정보|O|
+|artists|artist[]|아티스트 정보|O|
+
+**album**
+
+|name|type|description|required|
+|----|----|--------|---|
+|id|String|spotify 고유 ID 값|O|
+|name|String|앨범 이름|O|
+|totalTracks|Integer|앨범에 속한 트랙 개수|O|
+|releaseDate|String|해당 앨범의 출시 날짜|O|
+|releaseDatePrecision|String|출시 날짜 표기 방식(`year`, `month`, `day`)|O|
+|images|image[]|이미지 정보|X|
+
+**artist**
+
+|name|type|description|required|
+|----|----|--------|---|
+|id|String|spotify 고유 ID 값|O|
+|name|String|아티스트 이름|O|
+|images|image[]|이미지 정보|X|
+
+**image**
+
+|name|type|description|required|
+|----|----|--------|---|
+|url|String|이미지 리소스 url|O|
+|height|Integer|세로 크기|O|
+|width|Integer|가로 크기|O|
+
+
+- Sample
+
+**Request**
+
+```shell
+curl -v -X GET "https://host/api/v1/music?query&supershy&offset=1"\n
+    -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+**Response**
+```http
+HTTP/1.1 200 OK
+{
+    "tracks": [
+        "offset": 1,
+        "total": 10,
+        "items": [
+            {
+                "id": "track01",
+                "name": "SuperShy",
+                "album": {
+                    "id": "album01",
+                    "name": "SuperShy",
+                    "totalTracks": 6,
+                    "releaseDate": "2023-07",
+                    "releaseDatePrecision": "MONTH",
+                    "images": [
+                        {
+                            "url": "https://host/image01",
+                            "width": 500,
+                            "height": 500
+                        }
+                    ]
+                },
+                "artists": [
+                    {
+                        "id": "artist01",
+                        "name": "NewJeans",
+                        "images": [],
+                    }
+                ]
+            },
+            {
+                //...
+            }
+        ]
+    ]
+}
+```
+
 ---
 
 ### Image
