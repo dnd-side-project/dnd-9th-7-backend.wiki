@@ -15,6 +15,8 @@ Music Log API Docs
   - SearchMusic (음악 검색)
 - [Image](#image)
 - [Youtube](#youtube)
+  - SearchYoutubeVideos (유튜브 영상 검색)
+
 
 ---
 
@@ -372,3 +374,103 @@ HTTP/1.1 200 OK
 ---
 
 ### Youtube
+
+1. SearchYoutubeVideos (유튜브 영상 검색)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|GET|http://43.202.49.126:8080/api/youtube|
+
+- 요청
+
+**Header**
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+**Params**
+|name|description|required|
+|----|--------|---|
+|query|검색어|O|
+|pageToken|페이지 토큰(nextPageToken or prevPageToken)|X|
+
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|Object|응답 데이터|O|
+
+**data**
+
+|name|type|description|required|
+|----|----|--------|---|
+|nextPageToken|String|다음 페이지 토큰|X|
+|prevPageToken|String|이전 페이지 토큰|X|
+|items|item[]|영상 정보|O|
+
+**item**
+
+|name|type|description|required|
+|----|----|--------|---|
+|id|Object|유튜브 영상 ID 정보|O|
+|snippet|Object|유튜브 영상 정보|O|
+
+**id**
+
+|name|type|description|required|
+|----|----|--------|---|
+|videoId|String|유튜브 영상 고유 ID 값|O|
+
+
+**snippet**
+
+|name|type|description|required|
+|----|----|--------|---|
+|publishedAt|String|유튜브 영상 게시일|O|
+|title|String|유튜브 영상 제목|O|
+|channelTitle|String|영상 채널 이름|X|
+
+
+- Sample
+
+**Request**
+
+```shell
+curl -v -X GET "http://43.202.49.126:8080/api/youtube?query=bts&pageToken=CBkQAA"\n
+    -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+**Response**
+```http
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "유튜브 영상 조회 완료",
+    "data": {
+        "nextPageToken": "CDIQAA",
+        "prevPageToken": "CBkQAQ",
+        "items": [
+            {
+                "id": {
+                    "videoId": "yTsINmrAK4I"
+                },
+                "snippet": {
+                    "publishedAt": "2023-08-11T04:00:02Z",
+                    "title": "V &#39;Rainy Days&#39; Official MV",
+                    "channelTitle": "HYBE LABELS"
+                }
+            },
+            {
+                //...
+            }
+        ]
+    }
+}
+```
