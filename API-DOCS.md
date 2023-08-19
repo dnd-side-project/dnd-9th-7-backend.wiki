@@ -1,7 +1,17 @@
 # API DOCS
 
 **Description**
-Music Log API Docs
+
+API의 Response는 아래의 형식을 갖습니다.
+각 항목의 Response Body는 위의 data 필드에 위치합니다.
+
+```json
+{
+	"status": "Integer",
+	"message": "String",
+	"data": "Object"
+}
+```
 
 ## INDEX
 
@@ -12,7 +22,9 @@ Music Log API Docs
   - RegenerateAccessToken (액세스 토큰 재발급)
 - [Log](#log)
 - [Music](#music)
-  - SearchMusic (음악 검색)
+  - Spotify-SearchMusic (Spotify 음악 검색)
+  - Custom-SearchMusic (Custom 음악 리스트 검색) 
+  - Custom-SearchMusic (Custom 음악 단일 검색)
 - [Image](#image)
 - [Youtube](#youtube)
   - SearchYoutubeVideos (유튜브 영상 검색)
@@ -33,6 +45,7 @@ Music Log API Docs
 - 요청
 
 **Header**
+
 |name|description|required|
 |----|--------|---|
 |Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
@@ -40,6 +53,7 @@ Music Log API Docs
 - 응답
 
 **Body**
+
 |name|type|description|required|
 |----|----|--------|---|
 |id|Long|고유 Id|O|
@@ -100,10 +114,12 @@ curl -v -X GET "https://kauth.kakao.com/oauth/authorize?client_id=c1d39c53d7e699
 - 요청
 
 **Header**
+
 |name|description|required|
 |----|--------|---|
 
 **Body**
+
 |name|type|description|required|
 |----|----|--------|---|
 |authorizationCode|String|카카오 인증 코드|O|
@@ -111,6 +127,7 @@ curl -v -X GET "https://kauth.kakao.com/oauth/authorize?client_id=c1d39c53d7e699
 - 응답
 
 **Body**
+
 |name|type|description|required|
 |----|----|--------|---|
 |status|int|상태 코드|O|
@@ -169,10 +186,12 @@ HTTP/1.1 500 INTERNAL_SERVER_ERROR - (로그인실패)
 - 요청
 
 **Header**
+
 |name|description|required|
 |----|--------|---|
 
 **Body**
+
 |name|type|description|required|
 |----|----|--------|---|
 |refreshToken|String|리프래쉬 토큰|O|
@@ -180,6 +199,7 @@ HTTP/1.1 500 INTERNAL_SERVER_ERROR - (로그인실패)
 - 응답
 
 **Body**
+
 |name|type|description|required|
 |----|----|--------|---|
 |status|int|상태 코드|O|
@@ -241,22 +261,24 @@ HTTP/1.1 401 UNAUTHORIZED
 
 ### Music
 
-1. SearchMusic (음악 검색)
+1. Spotify-SearchMusic (Spotify 음악 검색)
 
 - 기본 정보
 
 |method|URL|
 |---|------|
-|GET|/api/v1/music **수정 예정**|
+|GET|/api/music/spotify|
 
 - 요청
 
 **Header**
+
 |name|description|required|
 |----|--------|---|
 |Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
 
 **Params**
+
 |name|description|required|
 |----|--------|---|
 |query|검색어|X|
@@ -321,12 +343,12 @@ HTTP/1.1 401 UNAUTHORIZED
 **Request**
 
 ```shell
-curl -v -X GET "https://host/api/v1/music?query&supershy&offset=1"\n
+curl -v -X GET "https://host/api/music/spotify?query=supershy&offset=1"\n
     -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
 
 **Response**
-```http
+```json
 HTTP/1.1 200 OK
 {
     "tracks": {
@@ -366,6 +388,141 @@ HTTP/1.1 200 OK
 }
 ```
 
+2. Custom-SearchMusic (Custom 음악 리스트 검색)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|GET|/api/music/custom|
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+**Params**
+
+|name|description|required|
+|----|--------|---|
+|query|검색어|O|
+|offset|페이지(default = 0)|X|
+|size|결과 최대 개수(default = 10)|X|
+
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|offset|Integer|현재 페이지|O|
+|total|Integer|반환된 항목 개수|O|
+|items|item[]|트랙 정보|O|
+
+**item**
+
+|name|type|description|required|
+|----|----|--------|---|
+|id|String|고유 ID 값|O|
+|name|String|트랙 이름|O|
+|artist|String|아티스트 이름|O|
+|imageUrl|String|이미지 경로|O|
+
+
+- Sample
+
+**Request**
+
+```shell
+curl -v -X GET "https://host/api/music/custom?query=supershy&offset=0"\n
+    -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+**Response**
+```json
+HTTP/1.1 200 OK
+{
+    "tracks": {
+        "offset": 0,
+        "total": 2,
+        "items": [
+            {
+	            "id": 1,
+	            "name": "SuperShy",
+	            "artist": "newjeans",
+	            "imageUrl": "https://..."
+            },
+            {
+                "id": 2,
+	            "name": "SuperSuperShy",
+	            "artist": "oldjeans",
+	            "imageUrl": "https://..."
+            }
+        ]
+    }
+}
+```
+
+3. Custom-SearchMusic (Custom 음악 단일 검색)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|GET|/api/music/custom/{customMusicId}|
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+**PathVariable**
+
+|name|description|required|
+|----|--------|---|
+|customMusicId|CustomMusic 고유 ID 값|O|
+
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|id|String|고유 ID 값|O|
+|name|String|트랙 이름|O|
+|artist|String|아티스트 이름|O|
+|imageUrl|String|이미지 경로|O|
+
+- Sample
+
+**Request**
+
+```shell
+curl -v -X GET "https://host/api/music/custom/1"\n
+    -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+{
+	"id": 1,
+	"name": "SuperShy",
+	"artist": "newjeans",
+	"imageUrl": "https://..."
+}
+```
+
+
 ---
 
 ### Image
@@ -386,11 +543,13 @@ HTTP/1.1 200 OK
 - 요청
 
 **Header**
+
 |name|description|required|
 |----|--------|---|
 |Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
 
 **Params**
+
 |name|description|required|
 |----|--------|---|
 |query|검색어|O|
