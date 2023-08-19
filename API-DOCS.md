@@ -69,7 +69,8 @@ curl -v -X GET "https://url/example"\n
 ```
 
 **Response**
-```http
+
+```json
 HTTP/1.1 200 OK
 {
     "id": 1,
@@ -146,14 +147,16 @@ curl -v -X GET "https://kauth.kakao.com/oauth/authorize?client_id=c1d39c53d7e699
 ```shell
 curl -v -X POST "http://43.202.49.126:8080/api/auth/kakao"\n
 ```
-```http
+
+```json
 {
     "authorizationCode": "eIPizBzsA-ynONPqv5fmXJLPe5fN-e-ulIH0GaLRZA3tONL6nn03Fr7U0_wMqud4fTv9cwo9c5sAAAGJ5R4CEw"
 }
 ```
 
 **Response**
-```http
+
+```json
 HTTP/1.1 200 OK
 {
     "status": 200,
@@ -168,7 +171,8 @@ HTTP/1.1 200 OK
 ```
 
 **Response**
-```http
+
+```json
 HTTP/1.1 500 INTERNAL_SERVER_ERROR - (로그인실패)
 {
     "status": 500,
@@ -215,14 +219,16 @@ HTTP/1.1 500 INTERNAL_SERVER_ERROR - (로그인실패)
 ```shell
 curl -v -X POST "http://43.202.49.126:8080/api/auth/token"\n
 ```
-```http
+
+```json
 {
     "refreshToken": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwidG9rZW5UeXBlIjoicmVmcmVzaCIsImV4cCI6MTY5MjM3MDkzMn0.2314QJkK2Gk6NsZ7HckOIxAJj4mgA7vB7x36UaVSKp9ZQjLcr_ZPzhOlc3YwjzbKvRARkvGiyYtUGGhL3LiFdw"
 }
 ```
 
 **Response**
-```http
+
+```json
 HTTP/1.1 200 OK
 {
     "status": 200,
@@ -234,7 +240,8 @@ HTTP/1.1 200 OK
 ```
 
 **Response**
-```http
+
+```json
 HTTP/1.1 401 UNAUTHORIZED
 {
     "status": 401,
@@ -243,7 +250,8 @@ HTTP/1.1 401 UNAUTHORIZED
 ```
 
 **Response**
-```http
+
+```json
 HTTP/1.1 401 UNAUTHORIZED
 {
     "status": 401,
@@ -348,6 +356,7 @@ curl -v -X GET "https://host/api/music/spotify?query=supershy&offset=1"\n
 ```
 
 **Response**
+
 ```json
 HTTP/1.1 200 OK
 {
@@ -443,6 +452,7 @@ curl -v -X GET "https://host/api/music/custom?query=supershy&offset=0"\n
 ```
 
 **Response**
+
 ```json
 HTTP/1.1 200 OK
 {
@@ -607,7 +617,7 @@ curl -v -X GET "http://43.202.49.126:8080/api/youtube?query=bts&pageToken=CBkQAA
 ```
 
 **Response**
-```http
+```json
 HTTP/1.1 200 OK
 {
     "status": 200,
