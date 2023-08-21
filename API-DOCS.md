@@ -548,7 +548,7 @@ HTTP/1.1 200 OK
 
 |method|URL|
 |---|------|
-|GET|http://43.202.49.126:8080/api/youtube|
+|GET|http://43.202.49.126:8080/api/youtube/video|
 
 - 요청
 
@@ -612,7 +612,7 @@ HTTP/1.1 200 OK
 **Request**
 
 ```shell
-curl -v -X GET "http://43.202.49.126:8080/api/youtube?query=bts&pageToken=CBkQAA"\n
+curl -v -X GET "http://43.202.49.126:8080//api/youtube/video?query=bts&pageToken=CBkQAA"\n
     -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
 
