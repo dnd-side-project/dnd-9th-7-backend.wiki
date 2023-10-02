@@ -588,7 +588,14 @@ HTTP/1.1 200 OK
 }
 ```
 
-
+**Response**
+```json
+HTTP/1.1 400 Bad Request - 이미지 삭제 실패
+{
+    "status": 400,
+    "message": "찾을 수 없는 리소스입니다.",
+}
+```
 
 ---
 
