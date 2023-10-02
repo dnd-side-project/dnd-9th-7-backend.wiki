@@ -26,6 +26,7 @@ API의 Response는 아래의 형식을 갖습니다.
   - Custom-SearchMusic (Custom 음악 리스트 검색) 
   - Custom-SearchMusic (Custom 음악 단일 검색)
 - [Image](#image)
+  - ImageDelete (단일 이미지 삭제)
 - [Youtube](#youtube)
   - SearchYoutubeVideos (유튜브 영상 검색)
 
@@ -536,6 +537,57 @@ HTTP/1.1 200 OK
 ---
 
 ### Image
+
+1. ImageDelete (단일 이미지 삭제)
+- 기본 정보
+
+|method|URL|
+|---|------|
+|DELETE|http://musiclog.site/api/log/image|
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+**Params**
+
+|name|description|required|
+|----|--------|---|
+|fileName|파일 이름|O|
+
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+
+
+- Sample
+
+**Request**
+
+```shell
+curl -v -X DELETE "http://musiclog.site/api/log/image?fileName=images/4be012f3-d4c7-480c-bea7-f7803e051368수달.jpeg"\n
+    -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+**Response**
+```json
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "이미지 삭제 완료",
+}
+```
+
 
 
 ---
