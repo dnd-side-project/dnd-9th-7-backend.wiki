@@ -100,7 +100,7 @@ curl -v -X GET "https://kauth.kakao.com/oauth/authorize?client_id=c1d39c53d7e699
 
 > 카카오 로그인, 동의 항목 체크 후 url에 인증 코드가 나타납니다. 주어진 URL에서 code 뒤에 있는 값이 인증 코드입니다. 
 
-> http://43.202.49.126:8080/kakao/callback?code=NZVXjRtHluv-qu9UMQ_bk3cNzoAXCnz3PZF_BJ2UCe8fB6khakma_NgGvhvLNrKw8V6uGgorDR4AAAGJ5UQUwg
+> http://musiclog.site/kakao/callback?code=NZVXjRtHluv-qu9UMQ_bk3cNzoAXCnz3PZF_BJ2UCe8fB6khakma_NgGvhvLNrKw8V6uGgorDR4AAAGJ5UQUwg
 
 
 
