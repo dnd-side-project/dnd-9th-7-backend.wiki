@@ -286,18 +286,18 @@ HTTP/1.1 401 UNAUTHORIZED
 **Body**
 
 |name|type|description|required|
-|----|--------|---|
+|----|--------|---|---|
 |images|Object|이미지|O|
 |saveLogRequestDto|Object|로그 저장 dto|O|
 
 **images**
 |name|type|description|required|
-|----|--------|---|
+|----|--------|---|---|
 |images|Object|파일 이름|O|
 
 **saveLogRequestDto**
 |name|type|description|required|
-|----|--------|---|
+|----|--------|---|---|
 |spotifyId|String|스포티 파이 id|X|
 |location|String|위치|X|
 |record|String|기록|X|
@@ -312,9 +312,9 @@ HTTP/1.1 401 UNAUTHORIZED
 |time|String|시간|O|
 |weather|String|날씨|O|
 |season|String|계절|O|
-|name|String|노래 제목|O|
+|name|String|노래 제목|X|
 |imageUrl|String|커스텀 음악 이미지 url|X| 
-|artist|String|아티스트|O|
+|artist|String|아티스트|X|
 |MusicType|String|음악 타입|O|
 
 
@@ -337,11 +337,33 @@ HTTP/1.1 401 UNAUTHORIZED
 - Sample
 
 **Request**
-
 ```shell
-curl -v -X POST "http://musiclog.site/api/log"\n
-    -H "Authorization: Bearer ${ACCESS_TOKEN}"
+curl -v -X POST "http://musiclog.site/api/log" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -F 'saveLogRequestDto={
+    "spotifyId": null,
+    "location": null,
+    "record": null,
+    "review": null,
+    "videoId": null,
+    "title": null,
+    "channelTitle": null,
+    "publishedAt": null,
+    "date": "2023-08-22",
+    "temp": true,
+    "feeling": "EXCITEMENT",
+    "time": "MORNING",
+    "weather": "SUNNY",
+    "season": "SPRING",
+    "name": "김",
+    "artist": "김",
+    "imageUrl": "images/asdf",
+    "musicType": "CUSTOM"
+}' \
+  -F 'images=@수달.jpeg' \
+  -F 'images=@수.jpeg'
 ```
+
 
 **Response**
 
