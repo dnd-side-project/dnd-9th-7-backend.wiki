@@ -21,12 +21,13 @@ API의 Response는 아래의 형식을 갖습니다.
   - KakaoSocialLogin (카카오 소셜 로그인)
   - RegenerateAccessToken (액세스 토큰 재발급)
 - [Log](#log)
+  - SaveLog (로그 저장)
 - [Music](#music)
   - Spotify-SearchMusic (Spotify 음악 검색)
   - Custom-SearchMusic (Custom 음악 리스트 검색) 
   - Custom-SearchMusic (Custom 음악 단일 검색)
 - [Image](#image)
-  - ImageDelete (단일 이미지 삭제)
+  - DeleteImage (단일 이미지 삭제)
 - [Youtube](#youtube)
   - SearchYoutubeVideos (유튜브 영상 검색)
 
@@ -264,7 +265,68 @@ HTTP/1.1 401 UNAUTHORIZED
 
 
 ### Log
+1. SaveLog (로그 저장)
 
+- 기본 정보
+
+|method|URL|
+|---|------|
+|POST|http://musiclog.site/api/log|
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+**Body -> form-data 형식**
+
+|name|description|required|
+|----|--------|---|
+|images|이미지|O|
+|saveLogRequestDto|로그 저장 dto|O|
+
+
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|Object|응답 데이터|O|
+
+**data**
+
+|name|type|description|required|
+|----|----|--------|---|
+|logId|long|로그 번호|X|
+
+- Sample
+
+**Request**
+
+```shell
+curl -v -X POST "http://musiclog.site/api/log"\n
+    -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+**Response**
+
+```json
+HTTP/1.1 201 Created
+{
+    "status": 201,
+    "message": "로그 저장 완료",
+    "data": {
+        "logId": 1
+    }
+}
+```
 
 ---
 
