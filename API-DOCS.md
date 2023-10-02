@@ -288,6 +288,9 @@ HTTP/1.1 401 UNAUTHORIZED
 |images|이미지|O|
 |saveLogRequestDto|로그 저장 dto|O|
 
+**images**
+|name|description|required|
+|----|--------|---|
 
 
 - 응답
