@@ -88,14 +88,14 @@ HTTP/1.1 200 OK
 
 |method|URL|
 |---|------|
-|GET|https://kauth.kakao.com/oauth/authorize?client_id=c1d39c53d7e699b953e18388cd19e338&redirect_uri=http://43.202.49.126:8080/kakao/callback&response_type=code|
+|GET|https://kauth.kakao.com/oauth/authorize?client_id=c1d39c53d7e699b953e18388cd19e338&redirect_uri=http://musiclog.site/kakao/callback&response_type=code|
 
 - Sample
 
 **Request**
 
 ```shell
-curl -v -X GET "https://kauth.kakao.com/oauth/authorize?client_id=c1d39c53d7e699b953e18388cd19e338&redirect_uri=http://43.202.49.126:8080/kakao/callback&response_type=code"\n
+curl -v -X GET "https://kauth.kakao.com/oauth/authorize?client_id=c1d39c53d7e699b953e18388cd19e338&redirect_uri=http://musiclog.site/kakao/callback&response_type=code"\n
 ```
 
 > 카카오 로그인, 동의 항목 체크 후 url에 인증 코드가 나타납니다. 주어진 URL에서 code 뒤에 있는 값이 인증 코드입니다. 
@@ -110,7 +110,7 @@ curl -v -X GET "https://kauth.kakao.com/oauth/authorize?client_id=c1d39c53d7e699
 
 |method|URL|
 |---|------|
-|POST|http://43.202.49.126:8080/api/auth/kakao|
+|POST|http://musiclog.site/api/auth/kakao|
 
 - 요청
 
@@ -145,7 +145,7 @@ curl -v -X GET "https://kauth.kakao.com/oauth/authorize?client_id=c1d39c53d7e699
 **Request**
 
 ```shell
-curl -v -X POST "http://43.202.49.126:8080/api/auth/kakao"\n
+curl -v -X POST "http://musiclog.site/api/auth/kakao"\n
 ```
 
 ```json
@@ -185,7 +185,7 @@ HTTP/1.1 500 INTERNAL_SERVER_ERROR - (로그인실패)
 
 |method|URL|
 |---|------|
-|POST|http://43.202.49.126:8080/api/auth/token|
+|POST|http://musiclog.site/api/auth/token|
 
 - 요청
 
@@ -217,7 +217,7 @@ HTTP/1.1 500 INTERNAL_SERVER_ERROR - (로그인실패)
 **Request**
 
 ```shell
-curl -v -X POST "http://43.202.49.126:8080/api/auth/token"\n
+curl -v -X POST "http://musiclog.site/api/auth/token"\n
 ```
 
 ```json
@@ -548,7 +548,7 @@ HTTP/1.1 200 OK
 
 |method|URL|
 |---|------|
-|GET|http://43.202.49.126:8080/api/youtube/video|
+|GET|http://musiclog.site/api/youtube/video|
 
 - 요청
 
@@ -612,7 +612,7 @@ HTTP/1.1 200 OK
 **Request**
 
 ```shell
-curl -v -X GET "http://43.202.49.126:8080//api/youtube/video?query=bts&pageToken=CBkQAA"\n
+curl -v -X GET "http://musiclog.site//api/youtube/video?query=bts&pageToken=CBkQAA"\n
     -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
 
