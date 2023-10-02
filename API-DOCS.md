@@ -671,7 +671,7 @@ HTTP/1.1 400 Bad Request - 이미지 삭제 실패
 **Request**
 
 ```shell
-curl -v -X GET "http://musiclog.site//api/youtube/video?query=bts&pageToken=CBkQAA"\n
+curl -v -X GET "http://musiclog.site/api/youtube/video?query=bts&pageToken=CBkQAA"\n
     -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
 
