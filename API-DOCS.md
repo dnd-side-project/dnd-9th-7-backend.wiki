@@ -298,7 +298,7 @@ HTTP/1.1 401 UNAUTHORIZED
 **saveLogRequestDto**
 |name|type|description|required|
 |----|--------|---|
-|spotifyId|String|스포티 파이 id|X| -- 스포티파이 음악일때
+|spotifyId|String|스포티 파이 id|X|
 |location|String|위치|X|
 |record|String|기록|X|
 |review|String|리뷰|X|
@@ -312,9 +312,9 @@ HTTP/1.1 401 UNAUTHORIZED
 |time|String|시간|O|
 |weather|String|날씨|O|
 |season|String|계절|O|
-|name|String|노래 제목|O| -- 커스텀 음악일때
-|imageUrl|String|커스텀 음악 이미지 url|X| -- 커스텀 음악일때
-|artist|String|아티스트|O| -- 커스텀 음악일때
+|name|String|노래 제목|O|
+|imageUrl|String|커스텀 음악 이미지 url|X| 
+|artist|String|아티스트|O|
 |MusicType|String|음악 타입|O|
 
 
