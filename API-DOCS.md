@@ -25,6 +25,7 @@ API의 Response는 아래의 형식을 갖습니다.
   - GetLogMusic (로그 뮤직 조회)
   - GetLogRecord (로그 레코드 조회)
   - GetLogPlay (로그 재생 조회)
+  - GetFullLog (로그 전체 조회)
 
 - [Music](#music)
   - Spotify-SearchMusic (Spotify 음악 검색)
@@ -603,6 +604,119 @@ HTTP/1.1 200 OK
         "channelTitle": "HYBE LABELS",
         "publishedAt": "2023-09-27T04:00:01Z",
         "youtubeId": "jb_gyd9c9gk"
+    }
+}
+```
+
+5. GetFullLog (로그 재생 조회)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|GET|http://musiclog.site/api/log/{logId}|
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|Object|응답 데이터|O|
+
+**data**
+
+|name|type|description|required|
+|----|----|--------|---|
+|musicResponseDto|Object|로그 음악 dto|O|
+|recordResponseDto|Object|로그 레코드 dto|O|
+|playResponseDto|Object|로그 재생 dto|O|
+
+
+**musicResponseDto**
+
+|name|type|description|required|
+|----|----|--------|---|
+|albumImageUrl|String|앨범 이미지 url|O|
+|artists|List<String>|아티스트명|O|
+|name|String|노래 제목|O|
+|review|String|리뷰|O|
+|feeling|String|감정|O|
+|time|String|시간|O|
+|weather|String|날씨|O|
+|location|String|위치|O|
+|date|LocalDate|로그 작성 날짜|O|
+
+**recordResponseDto**
+
+|name|type|description|required|
+|----|----|--------|---|
+|record|String|기록|O|
+|fileUrls|List<String>|이미지 파일 url|O|
+
+**playResponseDto**
+
+|name|type|description|required|
+|----|----|--------|---|
+|title|String|영상 제목|O|
+|channelTitle|String|유튜브 채널 이름|O|
+|publishedAt|String|유튜브 영상 게시일|O|
+|youtubeId|String|유튜브 영상 id|O|
+
+- Sample
+
+**Request**
+```shell
+curl -v -X GET "http://musiclog.site/api/log/{logId}" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" 
+```
+
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "로그 전체 정보 조회 완료",
+    "data": {
+        "musicResponseDto": {
+            "albumImageUrl": "https://i.scdn.co/image/ab67616d0000b2736ca5c90113b30c3c43ffb8f4",
+            "artists": [
+                "Eminem",
+                "Dina Rae"
+            ],
+            "name": "Superman",
+            "review": null,
+            "feeling": "EXCITEMENT",
+            "time": "MORNING",
+            "weather": "SUNNY",
+            "location": null,
+            "date": "2023-08-22"
+            },
+        "recordResponseDto": {
+            "record": null,
+            "fileUrls": [
+                "https://s3.ap-northeast-2.amazonaws.com/music-log-bucket/images/e557a71d-12b9-49eb-8482-9fd641ecdf23수달.jpeg",
+                "https://s3.ap-northeast-2.amazonaws.com/music-log-bucket/images/0bdfb4ef-7e29-48bf-8e5c-fef795788c70달.jpeg"
+            ]
+        },
+        "playResponseDto": {
+            "title": "정국 (Jung Kook) &#39;3D (feat. Jack Harlow)&#39; Official Teaser",
+            "channelTitle": "HYBE LABELS",
+            "publishedAt": "2023-09-27T04:00:01Z",
+            "youtubeId": "jb_gyd9c9gk"
+        }
     }
 }
 ```
