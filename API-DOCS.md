@@ -27,6 +27,7 @@ API의 Response는 아래의 형식을 갖습니다.
   - GetLogPlay (로그 재생 조회)
   - GetFullLog (로그 전체 조회)
   - DeleteLog (로그 삭제)
+  - UpdateLog (로그 수정)
 
 - [Music](#music)
   - Spotify-SearchMusic (Spotify 음악 검색)
@@ -765,6 +766,146 @@ HTTP/1.1 200 OK
     "message": "로그 삭제 완료"
 }
 ```
+
+7. UpdateLog (로그 수정)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|PUT|http://musiclog.site/api/log/{logId}|
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+|Content-Type|multipart/form-data|O|
+
+
+**Body**
+
+|name|type|description|required|
+|----|--------|---|---|
+|images|Object|이미지|O|
+|saveLogRequestDto|Object|로그 저장 dto|O|
+
+**images**
+|name|type|description|required|
+|----|--------|---|---|
+|images|Object|파일 이름|O|
+
+**saveLogRequestDto**
+|name|type|description|required|
+|----|--------|---|---|
+|spotifyId|String|스포티 파이 id(스포티파이 음악일 때)|X|
+|location|String|위치|X|
+|record|String|기록|X|
+|review|String|리뷰|X|
+|videoId|String|유튜브 영상 id|X|
+|title|String|유튜브 영상 제목|X|
+|channelTitle|String|유튜브 채널 이름|X|
+|publishedAt|String|유튜브 영상 게시일|X|
+|data|LocalDate|날짜|O|
+|temp|boolean|임시저장 여부(false이면 완전저장, true이면 임시저장)|O|
+|feeling|String|감정|O|
+|time|String|시간|O|
+|weather|String|날씨|O|
+|season|String|계절|O|
+|name|String|노래 제목(커스텀 음악일 때)|X|
+|imageUrl|String|커스텀 음악 이미지 url(커스텀 음악일 때)|X| 
+|artist|String|아티스트(커스텀 음악일 때)|X| 
+|MusicType|String|음악 타입|O|
+
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|Object|응답 데이터|O|
+
+**data**
+
+|name|type|description|required|
+|----|----|--------|---|
+|logId|long|로그 번호|O|
+
+- Sample
+
+**Request**
+ex) 커스텀 음악
+```shell
+curl -v -X POST "http://musiclog.site/api/log" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -F 'saveLogRequestDto={
+    "spotifyId": null,
+    "location": null,
+    "record": null,
+    "review": null,
+    "videoId": null,
+    "title": null,
+    "channelTitle": null,
+    "publishedAt": null,
+    "date": "2023-08-22",
+    "temp": true,
+    "feeling": "EXCITEMENT",
+    "time": "MORNING",
+    "weather": "SUNNY",
+    "season": "SPRING",
+    "name": "김",
+    "artist": "김",
+    "imageUrl": "images/asdf",
+    "musicType": "CUSTOM"
+}' \
+  -F 'images=수달.jpeg' \
+  -F 'images=수.jpeg'
+```
+
+ex) 스포티파이 음악
+```shell
+curl -v -X POST "http://musiclog.site/api/log" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -F 'saveLogRequestDto={
+    "spotifyId": "5sdQOyqq2IDhvmx2lHOpwd",
+    "location": null,
+    "record": null,
+    "review": null,
+    "videoId": null,
+    "title": null,
+    "channelTitle": null,
+    "publishedAt": null,
+    "date": "2023-08-22",
+    "temp": false,
+    "feeling": "EXCITEMENT",
+    "time": "MORNING",
+    "weather": "SUNNY",
+    "season": "SPRING",
+    "name": null,
+    "artist": null,
+    "imageUrl": null,
+    "musicType": "SPOTIFY"
+}' \
+  -F 'images=수달.jpeg' \
+  -F 'images=수.jpeg'
+```
+
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "로그 수정 완료"
+}
+```
+
 ---
 
 ### Music
