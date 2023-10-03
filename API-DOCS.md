@@ -415,7 +415,7 @@ HTTP/1.1 201 Created
 
 |method|URL|
 |---|------|
-|POST|http://musiclog.site/api/log|
+|GET|http://musiclog.site/api/log/{logId}/music|
 
 - 요청
 
@@ -424,43 +424,6 @@ HTTP/1.1 201 Created
 |name|description|required|
 |----|--------|---|
 |Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
-|Content-Type|multipart/form-data|O|
-
-
-**Body**
-
-|name|type|description|required|
-|----|--------|---|---|
-|images|Object|이미지|O|
-|saveLogRequestDto|Object|로그 저장 dto|O|
-
-**images**
-|name|type|description|required|
-|----|--------|---|---|
-|images|Object|파일 이름|O|
-
-**saveLogRequestDto**
-|name|type|description|required|
-|----|--------|---|---|
-|spotifyId|String|스포티 파이 id(스포티파이 음악일 때)|X|
-|location|String|위치|X|
-|record|String|기록|X|
-|review|String|리뷰|X|
-|videoId|String|유튜브 영상 id|X|
-|title|String|유튜브 영상 제목|X|
-|channelTitle|String|유튜브 채널 이름|X|
-|publishedAt|String|유튜브 영상 게시일|X|
-|data|LocalDate|날짜|O|
-|temp|boolean|임시저장 여부|O|
-|feeling|String|감정|O|
-|time|String|시간|O|
-|weather|String|날씨|O|
-|season|String|계절|O|
-|name|String|노래 제목(커스텀 음악일 때)|X|
-|imageUrl|String|커스텀 음악 이미지 url(커스텀 음악일 때)|X| 
-|artist|String|아티스트(커스텀 음악일 때)|X| 
-|MusicType|String|음악 타입|O|
-
 
 - 응답
 
@@ -476,48 +439,45 @@ HTTP/1.1 201 Created
 
 |name|type|description|required|
 |----|----|--------|---|
-|logId|long|로그 번호|O|
+|albumImageUrl|String|앨범 이미지 url|O|
+|artists|List<String>|아티스트명|O|
+|name|String|노래 제목|O|
+|review|String|리뷰|O|
+|feeling|String|감정|O|
+|time|String|시간|O|
+|weather|String|날씨|O|
+|location|String|위치|O|
+|date|LocalDate|로그 작성 날짜|O|
+
 
 - Sample
 
 **Request**
 ```shell
-curl -v -X POST "http://musiclog.site/api/log" \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
-  -F 'saveLogRequestDto={
-    "spotifyId": null,
-    "location": null,
-    "record": null,
-    "review": null,
-    "videoId": null,
-    "title": null,
-    "channelTitle": null,
-    "publishedAt": null,
-    "date": "2023-08-22",
-    "temp": true,
-    "feeling": "EXCITEMENT",
-    "time": "MORNING",
-    "weather": "SUNNY",
-    "season": "SPRING",
-    "name": "김",
-    "artist": "김",
-    "imageUrl": "images/asdf",
-    "musicType": "CUSTOM"
-}' \
-  -F 'images=@수달.jpeg' \
-  -F 'images=@수.jpeg'
+curl -v -X GET "http://musiclog.site/api/log/{logId}/music" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" 
 ```
 
 
 **Response**
 
 ```json
-HTTP/1.1 201 Created
+HTTP/1.1 200 OK
 {
-    "status": 201,
-    "message": "로그 저장 완료",
+    "status": 200,
+    "message": "로그(MUSIC 정보) 조회 완료",
     "data": {
-        "logId": 1
+        "albumImageUrl": "images/asdf.jpg",
+        "artists": [
+            "bts"
+        ],
+        "name": "봄날",
+        "review": "리뷰입니다.",
+        "feeling": "EXCITEMENT",
+        "time": "MORNING",
+        "weather": "SUNNY",
+        "location": "통영",
+        "date": "2023-08-22"
     }
 }
 ```
