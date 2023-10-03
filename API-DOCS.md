@@ -26,6 +26,7 @@ API의 Response는 아래의 형식을 갖습니다.
   - GetLogRecord (로그 레코드 조회)
   - GetLogPlay (로그 재생 조회)
   - GetFullLog (로그 전체 조회)
+  - DeleteLog (로그 삭제)
 
 - [Music](#music)
   - Spotify-SearchMusic (Spotify 음악 검색)
@@ -608,7 +609,7 @@ HTTP/1.1 200 OK
 }
 ```
 
-5. GetFullLog (로그 재생 조회)
+5. GetFullLog (로그 전체 조회)
 
 - 기본 정보
 
@@ -718,6 +719,50 @@ HTTP/1.1 200 OK
             "youtubeId": "jb_gyd9c9gk"
         }
     }
+}
+```
+
+6. DeleteLog (로그 삭제)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|DELETE|http://musiclog.site/api/log/{logId}|
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+
+- Sample
+
+**Request**
+```shell
+curl -v -X DELETE "http://musiclog.site/api/log/{logId}" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" 
+```
+
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "로그 삭제 완료"
 }
 ```
 ---
