@@ -23,8 +23,8 @@ API의 Response는 아래의 형식을 갖습니다.
 - [Log](#log)
   - SaveLog (로그 저장)
   - GetLogMusic (로그 뮤직 조회)
-  - GetRecordMusic (로그 레코드 조회)
-
+  - GetLogRecord (로그 레코드 조회)
+  - GetLogPlay (로그 재생 조회)
 
 - [Music](#music)
   - Spotify-SearchMusic (Spotify 음악 검색)
@@ -485,7 +485,7 @@ HTTP/1.1 200 OK
 }
 ```
 
-3. GetRecordMusic (로그 레코드 조회)
+3. GetLogRecord (로그 레코드 조회)
 
 - 기본 정보
 
@@ -542,6 +542,67 @@ HTTP/1.1 200 OK
             "https://s3.ap-northeast-2.amazonaws.com/music-log-bucket/images/27cba092-3f35-48a8-bb4f-41ed7f944f54달.jpeg",
             "https://s3.ap-northeast-2.amazonaws.com/music-log-bucket/images/7e4cb72e-4f0d-45c7-833f-b31ffe95f8fb수.jpeg"
         ]
+    }
+}
+```
+
+4. GetLogPlay (로그 재생 조회)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|GET|http://musiclog.site/api/log/{logId}/play|
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|Object|응답 데이터|O|
+
+**data**
+
+|name|type|description|required|
+|----|----|--------|---|
+|title|String|영상 제목|O|
+|channelTitle|String|유튜브 채널 이름|O|
+|publishedAt|String|유튜브 영상 게시일|O|
+|youtubeId|String|유튜브 영상 id|O|
+
+
+- Sample
+
+**Request**
+```shell
+curl -v -X GET "http://musiclog.site/api/log/{logId}/play" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" 
+```
+
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "로그(PLAY 정보) 조회 완료",
+    "data": {
+        "title": "정국 (Jung Kook) &#39;3D (feat. Jack Harlow)&#39; Official Teaser",
+        "channelTitle": "HYBE LABELS",
+        "publishedAt": "2023-09-27T04:00:01Z",
+        "youtubeId": "jb_gyd9c9gk"
     }
 }
 ```
