@@ -21,7 +21,7 @@ API의 Response는 아래의 형식을 갖습니다.
   - KakaoSocialLogin (카카오 소셜 로그인)
   - RegenerateAccessToken (액세스 토큰 재발급)
 - [Log](#log)
-  - SaveLog (로그 저장)
+  - SaveLog (로그 저장 및 임시저장)
   - GetLogMusic (로그 뮤직 조회)
   - GetLogRecord (로그 레코드 조회)
   - GetLogPlay (로그 재생 조회)
@@ -270,7 +270,7 @@ HTTP/1.1 401 UNAUTHORIZED
 
 
 ### Log
-1. SaveLog (로그 저장)
+1. SaveLog (로그 저장 및 임시저장)
 
 - 기본 정보
 
@@ -312,7 +312,7 @@ HTTP/1.1 401 UNAUTHORIZED
 |channelTitle|String|유튜브 채널 이름|X|
 |publishedAt|String|유튜브 영상 게시일|X|
 |data|LocalDate|날짜|O|
-|temp|boolean|임시저장 여부|O|
+|temp|boolean|임시저장 여부(false이면 완전저장, true이면 임시저장)|O|
 |feeling|String|감정|O|
 |time|String|시간|O|
 |weather|String|날씨|O|
