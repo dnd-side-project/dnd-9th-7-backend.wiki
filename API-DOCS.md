@@ -337,6 +337,7 @@ HTTP/1.1 401 UNAUTHORIZED
 - Sample
 
 **Request**
+ex) 커스텀 음악
 ```shell
 curl -v -X POST "http://musiclog.site/api/log" \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
@@ -359,6 +360,34 @@ curl -v -X POST "http://musiclog.site/api/log" \
     "artist": "김",
     "imageUrl": "images/asdf",
     "musicType": "CUSTOM"
+}' \
+  -F 'images=@수달.jpeg' \
+  -F 'images=@수.jpeg'
+```
+
+ex) 스포티파이 음악
+```shell
+curl -v -X POST "http://musiclog.site/api/log" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -F 'saveLogRequestDto={
+    "spotifyId": "5sdQOyqq2IDhvmx2lHOpwd",
+    "location": null,
+    "record": null,
+    "review": null,
+    "videoId": null,
+    "title": null,
+    "channelTitle": null,
+    "publishedAt": null,
+    "date": "2023-08-22",
+    "temp": false,
+    "feeling": "EXCITEMENT",
+    "time": "MORNING",
+    "weather": "SUNNY",
+    "season": "SPRING",
+    "name": null,
+    "artist": null,
+    "imageUrl": null,
+    "musicType": "SPOTIFY"
 }' \
   -F 'images=@수달.jpeg' \
   -F 'images=@수.jpeg'
