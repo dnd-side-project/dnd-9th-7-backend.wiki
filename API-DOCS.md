@@ -28,6 +28,7 @@ API의 Response는 아래의 형식을 갖습니다.
   - GetFullLog (로그 전체 조회)
   - DeleteLog (로그 삭제)
   - UpdateLog (로그 수정)
+  - GetTempLogs (임시저장 로그 정보 조회)
 
 - [Music](#music)
   - Spotify-SearchMusic (Spotify 음악 검색)
@@ -903,6 +904,89 @@ HTTP/1.1 200 OK
 {
     "status": 200,
     "message": "로그 수정 완료"
+}
+```
+
+8. GetTempLogs (임시저장 로그 정보 조회)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|GET|http://musiclog.site/api/log/temp
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|Object|응답 데이터|O|
+
+**data**
+
+|name|type|description|required|
+|----|----|--------|---|
+|TempLogMusicInfoList|List<TempLogMusicInfo>|임시저장 로그 정보|O|
+
+**TempLogMusicInfoList**
+
+|name|type|description|required|
+|----|----|--------|---|
+|logId|long|로그 번호|O|
+|albumImageUrl|String|앨범이미지 url|O|
+|name|String|노래 제목|O|
+|artists|List<String>|아티스트 명|O|
+
+
+- Sample
+
+**Request**
+```shell
+curl -v -X GET "http://musiclog.site/api/log/temp" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" 
+```
+
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "임시저장 로그 정보 조회 완료",
+    "data": {
+        "TempLogMusicInfoList": [
+            {
+                "logId": 7,
+                "albumImageUrl": "https://i.scdn.co/image/ab67616d0000b2736ca5c90113b30c3c43ffb8f4",
+                "name": "Superman",
+                "artists": [
+                    "Eminem",
+                    "Dina Rae"
+                ]
+            },
+            {
+                "logId": 5,
+                "albumImageUrl": "images/asdf.jpg",
+                "name": "봄날",
+                "artists": [
+                    "bts"
+                ]
+            },
+            ////...
+        ]
+    }
 }
 ```
 
