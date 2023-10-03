@@ -23,6 +23,8 @@ API의 Response는 아래의 형식을 갖습니다.
 - [Log](#log)
   - SaveLog (로그 저장)
   - GetLogMusic (로그 뮤직 조회)
+  - GetRecordMusic (로그 레코드 조회)
+
 
 - [Music](#music)
   - Spotify-SearchMusic (Spotify 음악 검색)
@@ -467,17 +469,79 @@ HTTP/1.1 200 OK
     "status": 200,
     "message": "로그(MUSIC 정보) 조회 완료",
     "data": {
-        "albumImageUrl": "images/asdf.jpg",
+        "albumImageUrl": "https://i.scdn.co/image/ab67616d0000b2736ca5c90113b30c3c43ffb8f4",
         "artists": [
-            "bts"
+            "Eminem",
+            "Dina Rae"
         ],
-        "name": "봄날",
-        "review": "리뷰입니다.",
+        "name": "Superman",
+        "review": null,
         "feeling": "EXCITEMENT",
         "time": "MORNING",
         "weather": "SUNNY",
-        "location": "통영",
+        "location": null,
         "date": "2023-08-22"
+    }
+}
+```
+
+3. GetRecordMusic (로그 레코드 조회)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|GET|http://musiclog.site/api/log/{logId}/record|
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|Object|응답 데이터|O|
+
+**data**
+
+|name|type|description|required|
+|----|----|--------|---|
+|record|String|기록|O|
+|fileUrls|List<String>|이미지 파일 url|O|
+
+
+- Sample
+
+**Request**
+```shell
+curl -v -X GET "http://musiclog.site/api/log/{logId}/record" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" 
+```
+
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "로그(RECORD 정보) 조회 완료",
+    "data": {
+        "record": null,
+        "fileUrls": [
+            "https://s3.ap-northeast-2.amazonaws.com/music-log-bucket/images/e084310e-d8ba-4915-a872-ca709071f4fe수달.jpeg",
+            "https://s3.ap-northeast-2.amazonaws.com/music-log-bucket/images/27cba092-3f35-48a8-bb4f-41ed7f944f54달.jpeg",
+            "https://s3.ap-northeast-2.amazonaws.com/music-log-bucket/images/7e4cb72e-4f0d-45c7-833f-b31ffe95f8fb수.jpeg"
+        ]
     }
 }
 ```
