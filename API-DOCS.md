@@ -30,6 +30,8 @@ API의 Response는 아래의 형식을 갖습니다.
   - UpdateLog (로그 수정)
   - GetTempLogs (임시저장 로그 정보 조회)
   - GetMonthCalenderInfo (월별 캘린더 로그 정보 조회)
+  - GetDayCalenderInfo (일별 캘린더 로그 정보 조회)
+
 
 - [Music](#music)
   - Spotify-SearchMusic (Spotify 음악 검색)
@@ -1120,6 +1122,85 @@ HTTP/1.1 200 OK
             "calenderAlbumImageInfoList": []
         }
     }
+}
+```
+
+10. GetDayCalenderInfo (일별 캘린더 로그 정보 조회)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|GET|http://musiclog.site/api/log/calender/day/{date}
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|List<Object>|응답 데이터|O|
+
+**data**
+
+|name|type|description|required|
+|----|----|--------|---|
+|logId|long|로그 id|O|
+|albumImageUrl|String|앨범 이미지 url|O|
+|artists|List<String>|아티스트 리스트|O|
+|name|String|노래 제목|O|
+|representation|boolean|대표이미지 여부|O|
+
+
+- Sample
+
+**Request**
+```shell
+curl -v -X GET "http://musiclog.site/api/log/calender/day/2023-10-22" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" 
+```
+
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "일별 캘린더 로그 정보 조회 완료",
+    "data": [
+        {
+            "logId": 11,
+            "albumImageUrl": "images/asdfasdf.jpg",
+            "artists": [
+                "뉴진스"
+            ],
+            "name": "Hype boy",
+            "representation": true
+        },
+        {
+            "logId": 12,
+            "albumImageUrl": "images/asdfasdfw.png",
+            "artists": [
+                "뉴진스"
+            ],
+            "name": "Ditto",
+            "representation": false
+        },
+        {
+            .../
+        }
+    ]
 }
 ```
 ---
