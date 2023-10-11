@@ -31,6 +31,7 @@ API의 Response는 아래의 형식을 갖습니다.
   - GetTempLogs (임시저장 로그 정보 조회)
   - GetMonthCalenderInfo (월별 캘린더 로그 정보 조회)
   - GetDayCalenderInfo (일별 캘린더 로그 정보 조회)
+  - UpdateRepresentationImage (대표이미지 설정 및 변경)
 
 
 - [Music](#music)
@@ -434,6 +435,12 @@ HTTP/1.1 201 Created
 |----|--------|---|
 |Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
 
+**PathVariable**
+
+|name|type|description|required|
+|----|----|--------|---|
+|logId|long|로그 번호|O|
+
 - 응답
 
 **Body**
@@ -508,6 +515,12 @@ HTTP/1.1 200 OK
 |----|--------|---|
 |Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
 
+**PathVariable**
+
+|name|type|description|required|
+|----|----|--------|---|
+|logId|long|로그 번호|O|
+
 - 응답
 
 **Body**
@@ -569,6 +582,12 @@ HTTP/1.1 200 OK
 |----|--------|---|
 |Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
 
+**PathVariable**
+
+|name|type|description|required|
+|----|----|--------|---|
+|logId|long|로그 번호|O|
+
 - 응답
 
 **Body**
@@ -629,6 +648,12 @@ HTTP/1.1 200 OK
 |name|description|required|
 |----|--------|---|
 |Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+**PathVariable**
+
+|name|type|description|required|
+|----|----|--------|---|
+|logId|long|로그 번호|O|
 
 - 응답
 
@@ -743,6 +768,12 @@ HTTP/1.1 200 OK
 |----|--------|---|
 |Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
 
+**PathVariable**
+
+|name|type|description|required|
+|----|----|--------|---|
+|logId|long|로그 번호|O|
+
 - 응답
 
 **Body**
@@ -787,6 +818,12 @@ HTTP/1.1 200 OK
 |----|--------|---|
 |Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
 |Content-Type|multipart/form-data|O|
+
+**PathVariable**
+
+|name|type|description|required|
+|----|----|--------|---|
+|logId|long|로그 번호|O|
 
 
 **Body**
@@ -1009,6 +1046,12 @@ HTTP/1.1 200 OK
 |----|--------|---|
 |Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
 
+**PathVariable**
+
+|name|type|description|required|
+|----|----|--------|---|
+|date|String|기록 날짜|O|
+
 - 응답
 
 **Body**
@@ -1141,6 +1184,12 @@ HTTP/1.1 200 OK
 |----|--------|---|
 |Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
 
+**PathVariable**
+
+|name|type|description|required|
+|----|----|--------|---|
+|date|String|기록 날짜|O|
+
 - 응답
 
 **Body**
@@ -1203,6 +1252,94 @@ HTTP/1.1 200 OK
     ]
 }
 ```
+
+11. UpdateRepresentationImage (대표이미지 설정 및 변경)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|PUT|http://musiclog.site/api/log/calender/day/{date}/{logId}
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+**PathVariable**
+
+|name|type|description|required|
+|----|----|--------|---|
+|date|String|기록 날짜|O|
+|logId|long|로그 번호|O|
+
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|List<Object>|응답 데이터|O|
+
+**data**
+
+|name|type|description|required|
+|----|----|--------|---|
+|logId|long|로그 id|O|
+|albumImageUrl|String|앨범 이미지 url|O|
+|artists|List<String>|아티스트 리스트|O|
+|name|String|노래 제목|O|
+|representation|boolean|대표이미지 여부|O|
+
+
+- Sample
+
+**Request**
+```shell
+curl -v -X GET "http://musiclog.site/api/log/calender/day/2023-10-22/12" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" 
+```
+
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "대표 이미지 설정 및 변경 완료",
+    "data": [
+        {
+            "logId": 12,
+            "albumImageUrl": "images/asdfasdf.jpg",
+            "artists": [
+                "뉴진스"
+            ],
+            "name": "Hype boy",
+            "representation": true
+        },
+        {
+            "logId": 11,
+            "albumImageUrl": "images/asdfasdfw.png",
+            "artists": [
+                "뉴진스"
+            ],
+            "name": "Ditto",
+            "representation": false
+        },
+        {
+            .../
+        }
+    ]
+}
+```
+
 ---
 
 ### Music
