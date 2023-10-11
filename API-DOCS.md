@@ -32,6 +32,7 @@ API의 Response는 아래의 형식을 갖습니다.
   - GetMonthCalenderInfo (월별 캘린더 로그 정보 조회)
   - GetDayCalenderInfo (일별 캘린더 로그 정보 조회)
   - UpdateRepresentationImage (대표이미지 설정 및 변경)
+  - GetPopulatedCategories (마이플레이리스트 카테고리 활성화 여부 조회)
 
 
 - [Music](#music)
@@ -1337,6 +1338,130 @@ HTTP/1.1 200 OK
             .../
         }
     ]
+}
+```
+
+12. GetPopulatedCategories (마이플레이리스트 카테고리 활성화 여부 조회)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|PUT|http://musiclog.site/api/log/myplaylist
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|List<Object>|응답 데이터|O|
+
+**data**
+
+|name|type|description|required|
+|----|----|--------|---|
+|feelingStatus|Object|감정 활성화 여부|O|
+|timeStatus|Object|시간 활성화 여부|O|
+|weatherStatus|Object|날씨 활성화 여부|O|
+|seasonStatus|Object|계절 활성화 여부|O|
+
+**feelingStatus**
+
+|name|type|description|required|
+|----|----|--------|---|
+|HAPPINESS|boolean|행복|O|
+|EXCITEMENT|boolean|신남|O|
+|FLUTTER|boolean|설렘|O|
+|SERENITY|boolean|평온|O|
+|EMPTINESS|boolean|공허|O|
+|DEPRESSION|boolean|우울|O|
+|SADNESS|boolean|슬픔|O|
+|ANGER|boolean|분노|O|
+
+**timeStatus**
+
+|name|type|description|required|
+|----|----|--------|---|
+|MORNING|boolean|아침|O|
+|LUNCH|boolean|점심|O|
+|DINNER|boolean|저녁|O|
+|DAWN|boolean|새벽|O|
+
+**weatherStatus**
+
+|name|type|description|required|
+|----|----|--------|---|
+|SUNNY|boolean|맑음|O|
+|CLOUDY|boolean|흐림|O|
+|RAIN|boolean|비|O|
+|SNOW|boolean|눈|O|
+
+**seasonStatus**
+
+|name|type|description|required|
+|----|----|--------|---|
+|SPRING|boolean|봄|O|
+|SUMMER|boolean|여름|O|
+|AUTUMN|boolean|가을|O|
+|WINTER|boolean|겨울|O|
+
+- Sample
+
+**Request**
+```shell
+curl -v -X GET "http://musiclog.site/api/log/myplaylist" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" 
+```
+
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "카테고리 활성화 여부 조회 완료",
+    "data": {
+        "feelingStatus": {
+            "happiness": false,
+            "excitement": true,
+            "serenity": false,
+            "emptiness": false,
+            "depression": false,
+            "flutter": false,
+            "sadness": false,
+            "anger": false
+        },
+        "timeStatus": {
+            "morning": true,
+            "lunch": false,
+            "dinner": false,
+            "dawn": false
+        },
+        "weatherStatus": {
+            "sunny": true,
+            "cloudy": false,
+            "rain": false,
+            "snow": false
+        },
+        "seasonStatus": {
+            "spring": true,
+            "summer": false,
+            "autumn": false,
+            "winter": false
+        }
+    }
 }
 ```
 
