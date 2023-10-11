@@ -33,6 +33,7 @@ API의 Response는 아래의 형식을 갖습니다.
   - GetDayCalenderInfo (일별 캘린더 로그 정보 조회)
   - UpdateRepresentationImage (대표이미지 설정 및 변경)
   - GetPopulatedCategories (마이플레이리스트 카테고리 활성화 여부 조회)
+  - GetRecordCountByCategory (마이플레이리스트 카테고리별 기록 개수 조회)
 
 
 - [Music](#music)
@@ -1462,6 +1463,63 @@ HTTP/1.1 200 OK
             "winter": false
         }
     }
+}
+```
+
+13. GetRecordCountByCategory (마이플레이리스트 카테고리별 기록 개수 조회)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|PUT|http://musiclog.site/api/log/myplaylist/category
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+**Params**
+
+|name|description|required|
+|----|--------|---|
+|feeling|감정|X|
+|time|시간|X|
+|weather|날씨|X|
+|season|계절|X|
+
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|Long|기록 개수|O|
+
+
+- Sample
+
+**Request**
+```shell
+curl -v -X GET "http://musiclog.site/api/log/myplaylist/category?feeling=EXCITEMENT&time=MORNING&weather=SUNNY&season=SPRING" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" 
+```
+
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "카테고리별 기록 개수 조회 완료",
+    "data": 12
 }
 ```
 
