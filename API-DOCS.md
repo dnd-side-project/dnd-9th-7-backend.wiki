@@ -29,6 +29,7 @@ API의 Response는 아래의 형식을 갖습니다.
   - DeleteLog (로그 삭제)
   - UpdateLog (로그 수정)
   - GetTempLogs (임시저장 로그 정보 조회)
+  - GetMonthCalenderInfo (월별 캘린더 로그 정보 조회)
 
 - [Music](#music)
   - Spotify-SearchMusic (Spotify 음악 검색)
@@ -990,6 +991,137 @@ HTTP/1.1 200 OK
 }
 ```
 
+9. GetMonthCalenderInfo (월별 캘린더 로그 정보 조회)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|GET|http://musiclog.site/api/log/calender/month/{date}
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|Object|응답 데이터|O|
+
+**data**
+
+|name|type|description|required|
+|----|----|--------|---|
+|lastMonthLogInfo|Object|이전 달 로그 정보|O|
+|thisMonthLogInfo|Object|이번 달 로그 정보|O|
+|nextMonthLogInfo|Object|다음 달 로그 정보|O|
+
+
+**lastMonthLogInfo**
+
+|name|type|description|required|
+|----|----|--------|---|
+|year|int|연도|O|
+|month|int|달|O|
+|dayCount|long|기록한 날짜 수|O|
+|recordCount|long|총 기록 개수|O|
+|calenderAlbumImageInfoList|List<Object>|앨범 이미지 정보 리스트|O|
+
+**thisMonthLogInfo**
+
+|name|type|description|required|
+|----|----|--------|---|
+|year|int|연도|O|
+|month|int|달|O|
+|dayCount|long|기록한 날짜 수|O|
+|recordCount|long|총 기록 개수|O|
+|calenderAlbumImageInfoList|List<Object>|앨범 이미지 정보 리스트|O|
+
+**nextMonthLogInfo**
+
+|name|type|description|required|
+|----|----|--------|---|
+|year|int|연도|O|
+|month|int|달|O|
+|dayCount|long|기록한 날짜 수|O|
+|recordCount|long|총 기록 개수|O|
+|calenderAlbumImageInfoList|List<Object>|앨범 이미지 정보 리스트|O|
+
+**calenderAlbumImageInfoList**
+
+|name|type|description|required|
+|----|----|--------|---|
+|date|LocalDate|기록 날짜|O|
+|albumImageUrl|String|앨범 이미지 url|O|
+
+
+- Sample
+
+**Request**
+```shell
+curl -v -X GET "http://musiclog.site/api/log/calender/month/2023-10-22" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" 
+```
+
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "월별 캘린더 로그 정보 조회 완료",
+    "data": {
+        "lastMonthLogInfo": {
+            "year": 2023,
+            "month": 9,
+            "dayCount": 0,
+            "recordCount": 0,
+            "calenderAlbumImageInfoList": []
+        },
+        "thisMonthLogInfo": {
+            "year": 2023,
+            "month": 10,
+            "dayCount": 4,
+            "recordCount": 10,
+            "calenderAlbumImageInfoList": [
+                {
+                    "date": "2023-10-22",
+                    "albumImageUrl": "images/asdf"
+                },
+                {
+                    "date": "2023-10-23",
+                    "albumImageUrl": "images/asdf"
+                },
+                {
+                    "date": "2023-10-24",
+                    "albumImageUrl": "images/asdf"
+                },
+                {
+                    "date": "2023-10-25",
+                    "albumImageUrl": "images/asdf"
+                }
+            ]
+        },
+        "nextMonthLogInfo": {
+            "year": 2023,
+            "month": 11,
+            "dayCount": 0,
+            "recordCount": 0,
+            "calenderAlbumImageInfoList": []
+        }
+    }
+}
+```
 ---
 
 ### Music
