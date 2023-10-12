@@ -32,8 +32,9 @@ API의 Response는 아래의 형식을 갖습니다.
   - GetMonthCalenderInfo (월별 캘린더 로그 정보 조회)
   - GetDayCalenderInfo (일별 캘린더 로그 정보 조회)
   - UpdateRepresentationImage (대표이미지 설정 및 변경)
-  - GetPopulatedCategories (마이플레이리스트 카테고리 활성화 여부 조회)
-  - GetRecordCountByCategory (마이플레이리스트 카테고리별 기록 개수 조회)
+  - GetPopulatedFilter (마이플레이리스트 필터 활성화 여부 조회)
+  - GetRecordCountByFilter (마이플레이리스트 필터별 기록 개수 조회)
+  - GetMyPlaylistByFilter (마이플레이리스트 필터 결과 조회)
 
 
 - [Music](#music)
@@ -1432,7 +1433,7 @@ curl -v -X GET "http://musiclog.site/api/log/myplaylist" \
 HTTP/1.1 200 OK
 {
     "status": 200,
-    "message": "카테고리 활성화 여부 조회 완료",
+    "message": "필터 활성화 여부 조회 완료",
     "data": {
         "feelingStatus": {
             "happiness": false,
@@ -1466,13 +1467,13 @@ HTTP/1.1 200 OK
 }
 ```
 
-13. GetRecordCountByCategory (마이플레이리스트 카테고리별 기록 개수 조회)
+13. GetRecordCountByFilter (마이플레이리스트 필터별 기록 개수 조회)
 
 - 기본 정보
 
 |method|URL|
 |---|------|
-|PUT|http://musiclog.site/api/log/myplaylist/category
+|PUT|http://musiclog.site/api/log/myplaylist/filter
 
 - 요청
 
@@ -1486,7 +1487,7 @@ HTTP/1.1 200 OK
 
 |name|description|required|
 |----|--------|---|
-|feeling|감정|X|
+|feeling|기분|X|
 |time|시간|X|
 |weather|날씨|X|
 |season|계절|X|
@@ -1507,7 +1508,7 @@ HTTP/1.1 200 OK
 
 **Request**
 ```shell
-curl -v -X GET "http://musiclog.site/api/log/myplaylist/category?feeling=EXCITEMENT&time=MORNING&weather=SUNNY&season=SPRING" \
+curl -v -X GET "http://musiclog.site/api/log/myplaylist/filter?feeling=EXCITEMENT&time=MORNING&weather=SUNNY&season=SPRING" \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" 
 ```
 
@@ -1518,8 +1519,129 @@ curl -v -X GET "http://musiclog.site/api/log/myplaylist/category?feeling=EXCITEM
 HTTP/1.1 200 OK
 {
     "status": 200,
-    "message": "카테고리별 기록 개수 조회 완료",
+    "message": "필터별 기록 개수 조회 완료",
     "data": 12
+}
+```
+
+14. GetMyPlaylistByFilter (마이플레이리스트 필터 결과 조회)
+
+- 기본 정보
+
+|method|URL|
+|---|------|
+|PUT|http://musiclog.site/api/log/myplaylist/filter/result
+
+- 요청
+
+**Header**
+
+|name|description|required|
+|----|--------|---|
+|Authorization|Authorization: Bearer ${Access_Token}<br>인증 토큰|O|
+
+**Params**
+
+|name|description|required|
+|----|--------|---|
+|feeling|기분|X|
+|time|시간|X|
+|weather|날씨|X|
+|season|계절|X|
+
+
+- 응답
+
+**Body**
+
+|name|type|description|required|
+|----|----|--------|---|
+|status|int|상태 코드|O|
+|message|String|상태 메시지|O|
+|data|Object|응답 데이터|O|
+
+**data**
+
+|name|type|description|required|
+|----|----|--------|---|
+|feelingColor|String|기분 상태 색상|O|
+|timeColor|String|시간 상태 색상|O|
+|weatherColor|String|날씨 상태 색상|O|
+|seasonColor|String|계절 상태 색상|O|
+|dateRangeText|String|날짜 범위 텍스트|O|
+|filterText|String|필터 텍스트|O|
+|randomMyPlaylistDtoList|List<Object>|랜덤 플레이리스트 결과 dto 리스트|O|
+
+**randomMyPlaylistDtoList**
+
+|name|type|description|required|
+|----|----|--------|---|
+|albumImageUrl|String|앨범 이미지 url|O|
+|artists|List<String>|아티스트 리스트|O|
+|name|String|노래 제목|O|
+
+
+- Sample
+
+**Request**
+```shell
+curl -v -X GET "http://musiclog.site/api/log/myplaylist/filter?feeling=EXCITEMENT&time=MORNING&weather=SUNNY&season=SPRING" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" 
+```
+
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+{
+    "status": 200,
+    "message": "마이플레이리스트 필터 결과 조회 완료",
+    "data": {
+        "feelingColor": "7744E4",
+        "timeColor": "E9FFAC",
+        "weatherColor": null,
+        "seasonColor": "BDFF89",
+        "dateRangeText": "2023.10.22 - 2023.10.25",
+        "filterText": "신나고 맑은 봄 아침에 기록한 음악",
+        "randomMyPlaylistDtoList": [
+            {
+                "albumImageUrl": "https://i.scdn.co/image/ab67616d0000b2733d98a0ae7c78a3a9babaf8af",
+                "artists": [
+                    "NewJeans"
+                ],
+                "name": "Super Shy"
+            },
+            {
+                "albumImageUrl": "https://i.scdn.co/image/ab67616d0000b2733d98a0ae7c78a3a9babaf8af",
+                "artists": [
+                    "NewJeans"
+                ],
+                "name": "Ditto"
+            },
+            {
+                "albumImageUrl": "images/asdf",
+                "artists": [
+                    "김"
+                ],
+                "name": "김"
+            },
+            {
+                "albumImageUrl": "images/asdf",
+                "artists": [
+                    "김"
+                ],
+                "name": "김"
+            },
+            {
+                "albumImageUrl": "images/asdf",
+                "artists": [
+                    "김"
+                ],
+                "name": "김"
+            }
+        ]
+    }
 }
 ```
 
