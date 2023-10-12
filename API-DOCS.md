@@ -1343,7 +1343,7 @@ HTTP/1.1 200 OK
 }
 ```
 
-12. GetPopulatedCategories (마이플레이리스트 카테고리 활성화 여부 조회)
+12. GetPopulatedFilter (마이플레이리스트 필터 활성화 여부 조회)
 
 - 기본 정보
 
@@ -1600,7 +1600,7 @@ HTTP/1.1 200 OK
     "data": {
         "feelingColor": "7744E4",
         "timeColor": "E9FFAC",
-        "weatherColor": null,
+        "weatherColor": "59FFCD",
         "seasonColor": "BDFF89",
         "dateRangeText": "2023.10.22 - 2023.10.25",
         "filterText": "신나고 맑은 봄 아침에 기록한 음악",
